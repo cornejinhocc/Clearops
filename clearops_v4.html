@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearOps — Organización Operativa para Contratistas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0C0A08;
+  --ink2:#161210;
+  --ink3:#201C18;
+  --mid:#5C5048;
+  --ghost:#9A8C82;
+  --rule:#D8CFC5;
+  --bone:#F4EFE9;
+  --bone2:#EDE5DA;
+  --warm:#E8DDD0;
+  --white:#FDFBF8;
+  --orange:#BF4E1A;
+  --orange-h:#A03E12;
+  --orange-glow:rgba(191,78,26,0.14);
+  --orange-soft:#F2E0D4;
+  --ff:'Outfit',system-ui,sans-serif;
+  --ffs:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── GRAIN OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.018;pointer-events:none;z-index:1000;mix-blend-mode:overlay
+}
+
+/* ── TOPBAR */
+.topbar{background:var(--ink);padding:10px 52px;display:flex;align-items:center;justify-content:center;gap:24px}
+.topbar-text{font-size:11px;font-weight:500;letter-spacing:.1em;color:rgba(255,255,255,0.38)}
+.topbar-link{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(191,78,26,0.4);padding-bottom:1px;cursor:pointer;transition:color .2s,border-color .2s}
+.topbar-link:hover{color:#e06020;border-color:rgba(224,96,32,0.6)}
+
+/* ── NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(253,251,248,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 52px;height:64px}
+.logo{font-family:var(--ffs);font-size:24px;font-weight:600;color:var(--ink);letter-spacing:.01em;text-decoration:none}
+.logo em{font-style:italic;color:var(--orange);font-weight:400}
+.nav-center{display:flex;gap:40px;align-items:center}
+.nav-center a{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);text-decoration:none;cursor:pointer;transition:color .2s;position:relative}
+.nav-center a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--orange);transition:width .25s var(--ease)}
+.nav-center a:hover{color:var(--ink)}
+.nav-center a:hover::after{width:100%}
+.nav-cta{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:10px 24px;background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:var(--ff);transition:all .22s;text-decoration:none;display:inline-block}
+.nav-cta:hover{background:var(--orange-h)}
+
+/* ── HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 104px);overflow:hidden}
+
+/* LEFT */
+.hero-l{background:var(--ink2);padding:72px 64px 72px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.012) 0px,rgba(255,255,255,0.012) 1px,transparent 1px,transparent 48px),repeating-linear-gradient(0deg,rgba(255,255,255,0.012) 0px,rgba(255,255,255,0.012) 1px,transparent 1px,transparent 48px);pointer-events:none}
+.hero-l::after{content:'';position:absolute;bottom:-160px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(191,78,26,0.09) 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);margin-bottom:36px;position:relative}
+.hero-eyebrow span{color:rgba(255,255,255,0.2);font-weight:400}
+.hero h1{font-family:var(--ffs);font-size:clamp(48px,5.2vw,78px);font-weight:600;line-height:1.02;color:#fff;margin-bottom:32px;position:relative;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--orange);font-weight:400}
+.hero h1 .rule-word{display:inline-block;position:relative}
+.hero-sub{font-size:15px;font-weight:300;color:rgba(255,255,255,0.38);line-height:1.9;max-width:430px;margin-bottom:48px;position:relative}
+.hero-sub strong{color:rgba(255,255,255,0.68);font-weight:500}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;position:relative}
+
+.btn-primary{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:15px 30px;background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:var(--ff);transition:all .25s var(--ease);text-decoration:none;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .2s}
+.btn-primary:hover{background:var(--orange-h);transform:translateY(-2px);box-shadow:0 8px 32px rgba(191,78,26,0.3)}
+.btn-outline-w{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:14px 28px;background:transparent;color:rgba(255,255,255,0.38);border:1px solid rgba(255,255,255,0.12);cursor:pointer;font-family:var(--ff);transition:all .25s;text-decoration:none}
+.btn-outline-w:hover{color:rgba(255,255,255,0.72);border-color:rgba(255,255,255,0.28)}
+
+.hero-divider{height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.06) 0%,rgba(255,255,255,0.12) 50%,rgba(255,255,255,0.06) 100%);margin-bottom:36px;position:relative}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.hst{padding:0 24px}
+.hst:first-child{padding-left:0}
+.hst-n{font-family:var(--ffs);font-size:36px;font-weight:600;color:#fff;line-height:1;letter-spacing:-.02em}
+.hst-n sub{font-size:16px;color:var(--orange);font-style:italic;vertical-align:baseline}
+.hst-l{font-size:11px;font-weight:400;color:rgba(255,255,255,0.24);margin-top:8px;line-height:1.5;letter-spacing:.04em}
+.hst-sep{width:1px;background:rgba(255,255,255,0.07);align-self:stretch;margin:4px 0}
+
+/* RIGHT — visual mock */
+.hero-r{background:var(--bone);display:flex;align-items:center;justify-content:center;padding:52px 44px;position:relative;overflow:hidden}
+.hero-r::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 40px,rgba(0,0,0,0.012) 40px,rgba(0,0,0,0.012) 41px);pointer-events:none}
+
+/* Dashboard mock */
+.dash-mock{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;position:relative}
+.dash-header{background:var(--ink2);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--orange)}
+.dash-logo-sm{font-family:var(--ffs);font-size:14px;font-weight:600;color:#fff}
+.dash-logo-sm em{color:var(--orange);font-style:italic;font-weight:400}
+.dash-date{font-size:10px;font-weight:500;letter-spacing:.1em;color:rgba(255,255,255,0.28)}
+.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi-box{background:#fff;padding:16px 14px;border:1px solid var(--rule)}
+.kpi-box-label{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ghost);margin-bottom:8px}
+.kpi-box-val{font-family:var(--ffs);font-size:22px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-.01em}
+.kpi-box-val.good{color:#1A6640}
+.kpi-box-val.warn{color:var(--orange)}
+.kpi-box-delta{font-size:10px;font-weight:500;color:var(--ghost);margin-top:5px}
+.kpi-box-delta.up{color:#1A6640}
+.kpi-box-delta.dn{color:var(--orange)}
+
+.dash-section{background:#fff;border:1px solid var(--rule);overflow:hidden}
+.dash-sec-head{padding:12px 16px;border-bottom:1px solid var(--bone2);display:flex;align-items:center;justify-content:space-between}
+.dash-sec-title{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.dash-sec-action{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+.proj-row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--bone2)}
+.proj-row:last-child{border-bottom:none}
+.proj-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.proj-dot.active{background:#1A6640}
+.proj-dot.pending{background:var(--orange)}
+.proj-dot.draft{background:var(--rule)}
+.proj-name{font-size:12px;font-weight:600;color:var(--ink);flex:1}
+.proj-status{font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--ghost)}
+.proj-amount{font-size:12px;font-weight:700;color:var(--ink);font-family:var(--ffs)}
+.proj-amount.good{color:#1A6640}
+
+.dash-invoice-row{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--bone2)}
+.dash-invoice-row:last-child{border-bottom:none}
+.inv-client{font-size:11px;font-weight:600;color:var(--ink)}
+.inv-days{font-size:10px;font-weight:500;color:var(--orange);display:flex;align-items:center;gap:4px}
+.inv-days.ok{color:#1A6640}
+.inv-amount{font-size:11px;font-weight:700;color:var(--ink);font-family:var(--ffs)}
+
+.dash-badge{position:absolute;top:-10px;right:-10px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px}
+
+/* ── PROOF STRIP */
+.proof{background:var(--ink3);padding:16px 52px;display:flex;align-items:center;gap:52px;border-top:1px solid rgba(255,255,255,0.04)}
+.proof-lbl{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.18);white-space:nowrap;flex-shrink:0}
+.proof-sep{width:1px;height:20px;background:rgba(255,255,255,0.07);flex-shrink:0}
+.proof-items{display:flex;gap:40px;flex-wrap:wrap}
+.proof-item{font-size:11px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,0.36);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.proof-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--orange);flex-shrink:0}
+
+/* ── SECTION BASE */
+.sec{padding:96px 52px}
+.sec-eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);margin-bottom:20px}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--orange)}
+.sec-h{font-family:var(--ffs);font-size:clamp(34px,3.6vw,52px);font-weight:600;line-height:1.05;color:var(--ink);margin-bottom:18px;letter-spacing:-.01em}
+.sec-h em{font-style:italic;color:var(--orange);font-weight:400}
+.sec-p{font-size:15px;font-weight:300;color:var(--mid);line-height:1.9;max-width:500px}
+
+/* ── PAIN */
+.pain-sec{background:var(--white)}
+.pain-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.pain-card{padding:36px 30px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative;transition:background .25s}
+.pain-card:nth-child(3n){border-right:none}
+.pain-card:nth-child(4),.pain-card:nth-child(5),.pain-card:nth-child(6){border-bottom:none}
+.pain-card:hover{background:var(--bone)}
+.pain-num{font-family:var(--ffs);font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.pain-num::after{content:'';flex:1;height:1px;background:var(--rule);max-width:40px}
+.pain-card h3{font-family:var(--ffs);font-size:20px;font-weight:600;color:var(--ink);margin-bottom:12px;line-height:1.2;letter-spacing:-.01em}
+.pain-card p{font-size:13px;font-weight:300;color:var(--mid);line-height:1.8}
+.pain-card.dark{background:var(--ink2);border-color:var(--ink2)}
+.pain-card.dark:hover{background:var(--ink3)}
+.pain-card.dark h3{color:#fff}
+.pain-card.dark p{color:rgba(255,255,255,0.4)}
+.pain-card.dark .pain-num{color:var(--orange)}
+.pain-card.dark .pain-num::after{background:rgba(255,255,255,0.08)}
+
+/* ── HOW IT WORKS */
+.how-sec{background:var(--bone)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--rule)}
+.how-step{padding:40px 32px 40px 0;border-right:1px solid var(--rule);position:relative}
+.how-step:last-child{border-right:none;padding-right:0}
+.how-step:first-child{padding-left:0}
+.how-step+.how-step{padding-left:32px}
+.step-n{font-family:var(--ffs);font-size:72px;font-weight:600;color:var(--rule);line-height:.9;margin-bottom:20px;letter-spacing:-.03em}
+.step-arrow{position:absolute;top:52px;right:-16px;width:32px;height:32px;background:var(--white);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;z-index:2}
+.step-arrow svg{width:12px;height:12px;stroke:var(--orange);fill:none;stroke-width:2}
+.how-step:last-child .step-arrow{display:none}
+.how-step h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+.how-step p{font-size:13px;font-weight:300;color:var(--mid);line-height:1.8}
+
+/* ── SERVICES */
+.svc-sec{background:var(--white)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);margin-top:64px}
+.svc{padding:40px 32px;border-right:1px solid var(--rule);display:flex;flex-direction:column;position:relative;transition:background .25s}
+.svc:last-child{border-right:none}
+.svc:hover{background:var(--bone)}
+.svc-tier{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ghost);margin-bottom:20px}
+.svc h3{font-family:var(--ffs);font-size:24px;font-weight:600;color:var(--ink);margin-bottom:12px;line-height:1.15;letter-spacing:-.01em}
+.svc p{font-size:13px;font-weight:300;color:var(--mid);line-height:1.8;margin-bottom:28px}
+.svc-list{list-style:none;margin-bottom:auto;padding-bottom:28px}
+.svc-list li{font-size:12px;font-weight:500;color:var(--mid);padding:9px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px}
+.svc-list li::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--orange);flex-shrink:0}
+.svc-price-row{display:flex;align-items:baseline;gap:8px;padding-top:28px;border-top:1px solid var(--rule);margin-top:auto}
+.svc-price{font-family:var(--ffs);font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.svc-price-label{font-size:12px;font-weight:400;color:var(--ghost)}
+.svc.featured{background:var(--ink2)}
+.svc.featured:hover{background:var(--ink3)}
+.svc.featured .svc-tier{color:var(--orange)}
+.svc.featured h3,.svc.featured .svc-price{color:#fff}
+.svc.featured p,.svc.featured .svc-list li,.svc.featured .svc-price-label{color:rgba(255,255,255,0.38)}
+.svc.featured .svc-list li{border-bottom-color:rgba(255,255,255,0.06)}
+.svc.featured .svc-list li::before{background:var(--orange)}
+.svc.featured .svc-price-row{border-top-color:rgba(255,255,255,0.07)}
+.svc-featured-badge{position:absolute;top:0;right:32px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 14px}
+
+/* ── DIAGNOSIS */
+.diag-sec{background:var(--bone);padding:96px 52px}
+.diag-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:72px;margin-top:64px;align-items:start}
+.diag-left p{font-size:15px;font-weight:300;color:var(--mid);line-height:1.9;margin-bottom:32px}
+.diag-checklist{list-style:none;border-top:1px solid var(--rule)}
+.diag-checklist li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13px;font-weight:500;color:var(--mid);line-height:1.5}
+.diag-check-icon{width:18px;height:18px;border:1px solid var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.diag-check-icon svg{width:9px;height:9px;stroke:var(--orange);fill:none;stroke-width:2.5}
+
+/* QUIZ CARD */
+.quiz-wrap{background:#fff;border:1px solid var(--rule);overflow:hidden;box-shadow:0 16px 64px rgba(12,10,8,0.08)}
+.quiz-top{background:var(--ink2);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--orange)}
+.quiz-top-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.quiz-counter{font-family:var(--ffs);font-size:18px;font-weight:600;color:#fff}
+.quiz-counter span{color:rgba(255,255,255,0.28);font-size:14px}
+.quiz-prog-track{height:2px;background:rgba(255,255,255,0.06)}
+.quiz-prog-fill{height:100%;background:var(--orange);transition:width .45s var(--ease)}
+.quiz-body{padding:32px 28px}
+.quiz-q-text{font-family:var(--ffs);font-size:19px;font-weight:600;color:var(--ink);margin-bottom:28px;line-height:1.35;min-height:60px;letter-spacing:-.01em}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{padding:14px 18px;border:1px solid var(--rule);background:var(--white);cursor:pointer;font-family:var(--ff);font-size:13px;font-weight:400;color:var(--mid);text-align:left;transition:all .18s;line-height:1.5;display:flex;align-items:center;gap:12px}
+.quiz-opt::before{content:'';width:14px;height:14px;border:1.5px solid var(--rule);border-radius:50%;flex-shrink:0;transition:all .18s}
+.quiz-opt:hover{border-color:var(--orange);color:var(--ink)}
+.quiz-opt:hover::before{border-color:var(--orange)}
+.quiz-opt.sel{border-color:var(--orange);background:var(--orange-soft);color:var(--ink)}
+.quiz-opt.sel::before{background:var(--orange);border-color:var(--orange);box-shadow:inset 0 0 0 3px #fff}
+.quiz-footer{padding:16px 28px 24px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bone2)}
+.q-back{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ghost);background:none;border:none;cursor:pointer;font-family:var(--ff);transition:color .2s}
+.q-back:hover{color:var(--mid)}
+.q-next{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:12px 26px;background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:var(--ff);transition:all .22s}
+.q-next:hover:not(:disabled){background:var(--orange-h)}
+.q-next:disabled{background:var(--rule);cursor:not-allowed;color:var(--ghost)}
+
+/* RESULT */
+.quiz-result{display:none;padding:32px 28px}
+.res-score-wrap{display:flex;justify-content:center;margin-bottom:28px}
+.res-svg{width:128px;height:128px}
+.res-level{font-family:var(--ffs);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
+.res-desc{font-size:13px;font-weight:300;color:var(--mid);line-height:1.8;margin-bottom:24px}
+.res-bars{margin-bottom:8px}
+.rb-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.rb-lbl{font-size:11px;font-weight:500;color:var(--mid);width:108px;flex-shrink:0;line-height:1.3}
+.rb-track{flex:1;height:3px;background:var(--bone2)}
+.rb-fill{height:100%;background:var(--orange);transition:width 1s .3s var(--ease)}
+.rb-val{font-size:10px;font-weight:600;color:var(--orange);width:30px;text-align:right}
+.res-cta-box{background:var(--ink2);margin:24px -28px -32px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.res-cta-text{font-size:13px;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.6;max-width:200px}
+.btn-wa-result{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:var(--ff);text-decoration:none;transition:all .2s;white-space:nowrap}
+.btn-wa-result:hover{background:var(--orange-h)}
+.btn-wa-result svg{width:16px;height:16px;fill:#fff;flex-shrink:0}
+
+/* ── CTA FINAL */
+.cta-sec{background:var(--ink2);padding:112px 52px;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.013) 0px,rgba(255,255,255,0.013) 1px,transparent 1px,transparent 64px),repeating-linear-gradient(0deg,rgba(255,255,255,0.013) 0px,rgba(255,255,255,0.013) 1px,transparent 1px,transparent 64px)}
+.cta-sec::after{content:'';position:absolute;top:50%;right:-200px;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(191,78,26,0.08) 0%,transparent 65%);pointer-events:none}
+.cta-inner{position:relative;max-width:640px}
+.cta-sec .sec-eyebrow{margin-bottom:24px}
+.cta-h{font-family:var(--ffs);font-size:clamp(38px,4.4vw,62px);font-weight:600;color:#fff;line-height:1.04;margin-bottom:20px;letter-spacing:-.02em}
+.cta-h em{color:var(--orange);font-style:italic;font-weight:400}
+.cta-p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.38);line-height:1.9;margin-bottom:48px;max-width:460px}
+.cta-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-contact{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:17px 36px;background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:var(--ff);transition:all .25s;text-decoration:none}
+.btn-contact:hover{background:var(--orange-h);transform:translateY(-2px);box-shadow:0 10px 40px rgba(191,78,26,0.3)}
+.btn-contact svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
+.btn-ghost-cta{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:16px 28px;background:transparent;color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.1);cursor:pointer;font-family:var(--ff);transition:all .25s;text-decoration:none}
+.btn-ghost-cta:hover{color:rgba(255,255,255,0.65);border-color:rgba(255,255,255,0.22)}
+
+/* ── FOOTER */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.04);padding:28px 52px;display:flex;align-items:center;justify-content:space-between}
+.flogo{font-family:var(--ffs);font-size:20px;font-weight:600;color:#fff}
+.flogo em{color:var(--orange);font-style:italic;font-weight:400}
+.fcopy{font-size:11px;font-weight:400;color:rgba(255,255,255,0.2);letter-spacing:.06em}
+.flinks{display:flex;gap:28px}
+.flinks a{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,0.24);text-decoration:none;cursor:pointer;transition:color .2s}
+.flinks a:hover{color:var(--orange)}
+
+/* ── REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+
+/* ── RESPONSIVE */
+@media(max-width:960px){
+  .topbar{padding:10px 24px}
+  nav{padding:0 24px}
+  .nav-center{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-r{display:none}
+  .hero-l{padding:56px 24px}
+  .hero h1{font-size:clamp(42px,9vw,62px)}
+  .sec{padding:64px 24px}
+  .diag-sec{padding:64px 24px}
+  .pain-intro{grid-template-columns:1fr}
+  .pain-grid{grid-template-columns:1fr 1fr}
+  .pain-card:nth-child(3n){border-right:1px solid var(--rule)}
+  .pain-card:nth-child(2n){border-right:none}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .svc{border-right:none;border-bottom:1px solid var(--rule)}
+  .svc:last-child{border-bottom:none}
+  .diag-grid{grid-template-columns:1fr}
+  .diag-left{display:none}
+  .cta-sec{padding:72px 24px}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:28px 24px}
+  .proof{padding:16px 24px;gap:20px;flex-wrap:wrap}
+  .hst-sep{display:none}
+  .hero-stats{grid-template-columns:1fr;gap:12px}
+  .hst{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-text">¿Tu negocio te está controlando a ti?</span>
+  <span class="topbar-text">·</span>
+  <a class="topbar-link" onclick="document.getElementById('diagnóstico').scrollIntoView({behavior:'smooth'})">Descúbrelo en 3 minutos →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Clear<em>Ops</em></div>
+  <div class="nav-center">
+    <a onclick="document.getElementById('problemas').scrollIntoView({behavior:'smooth'})">El Problema</a>
+    <a onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Proceso</a>
+    <a onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Servicios</a>
+    <a onclick="document.getElementById('diagnóstico').scrollIntoView({behavior:'smooth'})">Diagnóstico</a>
+  </div>
+  <a class="nav-cta" href="https://wa.me/9157026814?text=Hola%2C%20me%20interesa%20hablar%20sobre%20ClearOps" target="_blank">Contáctame</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-eyebrow">Para Contratistas Independientes <span>·</span> Organización Operativa</div>
+    <h1>Tu negocio<br>no debería<br><em>enterrarte</em><br>en papeles.</h1>
+    <p class="hero-sub">
+      Ganas bien. Tienes clientes. Pero pasas más tiempo <strong>persiguiendo facturas, armando presupuestos y apagando fuegos</strong> que haciendo lo que realmente sabes hacer.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" onclick="document.getElementById('diagnóstico').scrollIntoView({behavior:'smooth'})">Diagnóstico Gratis →</a>
+      <a class="btn-outline-w" href="https://wa.me/9157026814?text=Hola%2C%20me%20interesa%20hablar%20sobre%20ClearOps" target="_blank">Contáctame</a>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div class="hst">
+        <div class="hst-n">12<sub>h</sub></div>
+        <div class="hst-l">Promedio semanal perdido<br>en administración</div>
+      </div>
+      <div class="hst-sep"></div>
+      <div class="hst">
+        <div class="hst-n">3<sub>×</sub></div>
+        <div class="hst-l">Más proyectos posibles<br>con el sistema correcto</div>
+      </div>
+      <div class="hst-sep"></div>
+      <div class="hst">
+        <div class="hst-n">30<sub>d</sub></div>
+        <div class="hst-l">Para tener todo<br>funcionando</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL MOCK -->
+  <div class="hero-r">
+    <div class="dash-mock">
+      <div class="dash-badge">Vista de ejemplo</div>
+      <div class="dash-header">
+        <div class="dash-logo-sm">Clear<em>Ops</em> Dashboard</div>
+        <div class="dash-date">Mayo 2025</div>
+      </div>
+      <div class="dash-kpis">
+        <div class="kpi-box">
+          <div class="kpi-box-label">Por cobrar</div>
+          <div class="kpi-box-val warn">$14,200</div>
+          <div class="kpi-box-delta dn">↑ 3 facturas pendientes</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-box-label">Cobrado mes</div>
+          <div class="kpi-box-val good">$31,500</div>
+          <div class="kpi-box-delta up">↑ +18% vs abril</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-box-label">Proyectos activos</div>
+          <div class="kpi-box-val">4</div>
+          <div class="kpi-box-delta">2 en ejecución</div>
+        </div>
+      </div>
+      <div class="dash-section">
+        <div class="dash-sec-head">
+          <div class="dash-sec-title">Proyectos activos</div>
+          <div class="dash-sec-action">Ver todos</div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-dot active"></div>
+          <div class="proj-name">Remodelación Oficina Centro</div>
+          <div class="proj-status">En obra</div>
+          <div class="proj-amount good">$12,800</div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-dot pending"></div>
+          <div class="proj-name">Inst. Eléctrica Bodega Sur</div>
+          <div class="proj-status">Cotización</div>
+          <div class="proj-amount">$5,400</div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-dot active"></div>
+          <div class="proj-name">Mantenimiento Planta Norte</div>
+          <div class="proj-status">En obra</div>
+          <div class="proj-amount good">$8,200</div>
+        </div>
+      </div>
+      <div class="dash-section">
+        <div class="dash-sec-head">
+          <div class="dash-sec-title">Cobros pendientes</div>
+          <div class="dash-sec-action">Recordatorio</div>
+        </div>
+        <div class="dash-invoice-row">
+          <div class="inv-client">Constructora Vega</div>
+          <div class="inv-days">⚠ Vence en 2 días</div>
+          <div class="inv-amount">$4,800</div>
+        </div>
+        <div class="dash-invoice-row">
+          <div class="inv-client">Industrias del Norte</div>
+          <div class="inv-days ok">✓ Al día</div>
+          <div class="inv-amount">$2,100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof">
+  <div class="proof-lbl">Pensado para</div>
+  <div class="proof-sep"></div>
+  <div class="proof-items">
+    <div class="proof-item">Contratistas de construcción</div>
+    <div class="proof-item">Electricistas y plomeros</div>
+    <div class="proof-item">Servicios técnicos especializados</div>
+    <div class="proof-item">Contratistas independientes</div>
+    <div class="proof-item">Equipos de 2 a 20 personas</div>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="sec pain-sec" id="problemas">
+  <div class="pain-intro">
+    <div>
+      <div class="sec-eyebrow">El Problema Real</div>
+      <h2 class="sec-h">Tienes el trabajo.<br><em>Te falta el orden.</em></h2>
+    </div>
+    <p class="sec-p">No es falta de clientes ni de capacidad. Es que nadie te enseñó a organizar la parte trasera del negocio mientras hacías crecer la parte frontal.</p>
+  </div>
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="pain-num">01</div>
+      <h3>Facturas que se pierden</h3>
+      <p>Cobras tarde, o no cobras. Clientes que no pagan porque no recibieron la factura a tiempo, y tú persiguiéndolos en lugar de trabajar.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-num">02</div>
+      <h3>Presupuestos a ciegas</h3>
+      <p>Calculas de memoria o con una libreta. No sabes exactamente cuánto ganas por proyecto, y a veces terminas perdiendo dinero sin saberlo.</p>
+    </div>
+    <div class="pain-card dark reveal">
+      <div class="pain-num">03</div>
+      <h3>El tiempo que más duele</h3>
+      <p>Lunes por la noche armando cotizaciones. Viernes persiguiendo pagos. Fines de semana "poniéndote al día". Esto no es sostenible.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-num">04</div>
+      <h3>Todo depende de ti</h3>
+      <p>Si te vas, todo para. No hay procesos documentados. Eres el cuello de botella de tu propio negocio.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-num">05</div>
+      <h3>Sin visibilidad financiera</h3>
+      <p>¿Cuánto ganaste este mes? ¿Qué proyecto fue más rentable? No lo sabes con certeza, y eso cuesta caro.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-num">06</div>
+      <h3>El agotamiento que no para</h3>
+      <p>Trabajas más horas que nunca pero el negocio no avanza. El crecimiento se vuelve imposible cuando estás enterrado en operaciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how-sec" id="como-funciona">
+  <div class="sec-eyebrow">Cómo Funciona</div>
+  <h2 class="sec-h">Simple. Práctico.<br><em>Sin complicaciones.</em></h2>
+  <p class="sec-p">No vendo software. Organizo tu negocio con procesos claros que tu equipo puede seguir desde el primer día.</p>
+  <div class="how-grid">
+    <div class="how-step reveal">
+      <div class="step-arrow"><svg viewBox="0 0 12 12"><polyline points="4,2 9,6 4,10"/></svg></div>
+      <div class="step-n">01</div>
+      <h3>Diagnóstico</h3>
+      <p>Analizamos cómo opera tu negocio hoy — dónde se pierde el tiempo, el dinero y la energía. Sin rodeos.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="step-arrow"><svg viewBox="0 0 12 12"><polyline points="4,2 9,6 4,10"/></svg></div>
+      <div class="step-n">02</div>
+      <h3>Plan de Acción</h3>
+      <p>Definimos las 3 áreas de mayor impacto. Priorizamos lo que libera tiempo real en las primeras dos semanas.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="step-arrow"><svg viewBox="0 0 12 12"><polyline points="4,2 9,6 4,10"/></svg></div>
+      <div class="step-n">03</div>
+      <h3>Implementación</h3>
+      <p>Armamos contigo los sistemas: formatos, procesos, flujos. Todo adaptado a cómo ya trabajas tú.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="step-n">04</div>
+      <h3>Tu negocio funciona</h3>
+      <p>Tu equipo sabe qué hacer. Los pagos llegan a tiempo. Tú puedes enfocarte en lo que genera dinero.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec svc-sec" id="servicios">
+  <div class="sec-eyebrow">Servicios</div>
+  <h2 class="sec-h">Elige según <em>tu necesidad</em></h2>
+  <p class="sec-p">Sin contratos largos ni promesas vacías. Trabajo concreto, resultados medibles.</p>
+  <div class="svc-grid">
+    <div class="svc reveal">
+      <div class="svc-tier">Sesión Única</div>
+      <h3>Radiografía de tu Negocio</h3>
+      <p>90 minutos. Identificamos tus 3 cuellos de botella más urgentes y defines un plan que puedes ejecutar tú mismo.</p>
+      <ul class="svc-list">
+        <li>Análisis de flujo de trabajo actual</li>
+        <li>Identificación de pérdidas de tiempo</li>
+        <li>Plan de acción priorizado</li>
+        <li>Plantillas básicas de seguimiento</li>
+      </ul>
+      <div class="svc-price-row">
+        <div class="svc-price">$150</div>
+        <div class="svc-price-label">/ sesión única</div>
+      </div>
+    </div>
+    <div class="svc featured reveal">
+      <div class="svc-featured-badge">Más popular</div>
+      <div class="svc-tier">Proyecto Completo</div>
+      <h3>Organización en 30 Días</h3>
+      <p>Reorganizamos tu negocio de principio a fin. Facturación, presupuestos, proyectos y flujo de caja funcionando en un mes.</p>
+      <ul class="svc-list">
+        <li>Todo lo de Radiografía incluido</li>
+        <li>Sistema de facturación y cobro</li>
+        <li>Proceso de presupuestación</li>
+        <li>Control de proyectos activos</li>
+        <li>Flujo de caja simple y claro</li>
+        <li>Capacitación para tu equipo</li>
+      </ul>
+      <div class="svc-price-row">
+        <div class="svc-price">$600</div>
+        <div class="svc-price-label">/ proyecto</div>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-tier">Recurrente</div>
+      <h3>Acompañamiento Mensual</h3>
+      <p>Para quienes ya tienen el sistema y quieren mantenerlo afinado. Revisiones, ajustes y soporte continuo.</p>
+      <ul class="svc-list">
+        <li>2 reuniones de revisión al mes</li>
+        <li>Ajuste de procesos en curso</li>
+        <li>Soporte directo por WhatsApp</li>
+        <li>Plantillas y formatos actualizados</li>
+      </ul>
+      <div class="svc-price-row">
+        <div class="svc-price">$200</div>
+        <div class="svc-price-label">/ mes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section class="diag-sec" id="diagnóstico">
+  <div class="sec-eyebrow">Diagnóstico Gratuito</div>
+  <h2 class="sec-h">¿Qué tan atascado<br><em>está tu negocio?</em></h2>
+  <div class="diag-grid">
+    <div class="diag-left">
+      <p>10 preguntas. 3 minutos. Resultado inmediato con el nivel de riesgo operativo de tu negocio y los próximos pasos concretos.</p>
+      <ul class="diag-checklist">
+        <li><div class="diag-check-icon"><svg viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3"/></svg></div>Sin registro ni correo requerido</li>
+        <li><div class="diag-check-icon"><svg viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3"/></svg></div>Resultado inmediato con análisis por área</li>
+        <li><div class="diag-check-icon"><svg viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3"/></svg></div>Recomendaciones específicas para tu situación</li>
+        <li><div class="diag-check-icon"><svg viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3"/></svg></div>Opción de contactarme directamente desde el resultado</li>
+      </ul>
+    </div>
+    <div>
+      <div class="quiz-wrap" id="quiz-card">
+        <div class="quiz-top">
+          <div class="quiz-top-label">Diagnóstico Operativo</div>
+          <div class="quiz-counter"><span id="qcurrent">1</span> <span>/ 10</span></div>
+        </div>
+        <div class="quiz-prog-track"><div class="quiz-prog-fill" id="qprog" style="width:10%"></div></div>
+        <div class="quiz-body" id="quiz-body">
+          <div class="quiz-q-text" id="quiz-q"></div>
+          <div class="quiz-opts" id="quiz-opts"></div>
+        </div>
+        <div class="quiz-footer" id="quiz-footer">
+          <button class="q-back" id="q-back" onclick="qBack()" style="visibility:hidden">← Anterior</button>
+          <button class="q-next" id="q-next" onclick="qNext()" disabled>Siguiente →</button>
+        </div>
+        <div class="quiz-result" id="quiz-result">
+          <div class="res-score-wrap">
+            <svg class="res-svg" viewBox="0 0 128 128">
+              <circle cx="64" cy="64" r="52" fill="none" stroke="#EDE5DA" stroke-width="8"/>
+              <circle cx="64" cy="64" r="52" fill="none" stroke="#BF4E1A" stroke-width="8"
+                stroke-dasharray="326.7" stroke-dashoffset="326.7" id="res-ring"
+                transform="rotate(-90 64 64)" style="transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1)"/>
+              <text x="64" y="60" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="26" font-weight="600" fill="#0C0A08" id="res-num">0%</text>
+              <text x="64" y="75" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="9" font-weight="600" fill="#9A8C82" letter-spacing="2">RIESGO</text>
+            </svg>
+          </div>
+          <div class="res-level" id="res-level"></div>
+          <div class="res-desc" id="res-desc"></div>
+          <div class="res-bars" id="res-bars"></div>
+          <div class="res-cta-box">
+            <div class="res-cta-text" id="res-cta-text"></div>
+            <a class="btn-wa-result" id="res-wa" href="#" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Contáctame
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec" id="contacto">
+  <div class="cta-inner">
+    <div class="sec-eyebrow">Siguiente Paso</div>
+    <h2 class="cta-h">¿Listo para dejar de<br><em>ahogarte en papeles?</em></h2>
+    <p class="cta-p">Sin compromisos. Sin ventas de presión. Solo una conversación honesta sobre tu negocio y qué se puede mejorar — en 20 minutos.</p>
+    <div class="cta-actions">
+      <a class="btn-contact" href="https://wa.me/9157026814?text=Hola%2C%20me%20interesa%20hablar%20sobre%20ClearOps" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Contáctame
+      </a>
+      <a class="btn-ghost-cta" onclick="document.getElementById('diagnóstico').scrollIntoView({behavior:'smooth'})">Hacer el Diagnóstico Gratis</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Clear<em>Ops</em></div>
+  <div class="fcopy">© 2025 ClearOps · Organización Operativa para Contratistas</div>
+  <div class="flinks">
+    <a href="https://wa.me/9157026814" target="_blank">Contáctame</a>
+    <a onclick="document.getElementById('diagnóstico').scrollIntoView({behavior:'smooth'})">Diagnóstico</a>
+    <a onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Servicios</a>
+  </div>
+</footer>
+
+<script>
+// ─── QUIZ DATA
+var QS = [
+  {q:"¿Con qué frecuencia llegan tus pagos fuera de la fecha acordada?",
+   o:["Casi nunca — cobro puntual","A veces, 1 o 2 por mes","Frecuentemente, más de la mitad","Siempre es una pelea conseguir que paguen"],w:[0,1,2,3]},
+  {q:"¿Cómo preparas una cotización para un proyecto nuevo?",
+   o:["Tengo un formato estándar con costos claros","Uso una hoja de cálculo básica","Lo calculo de cabeza o en papel","No tengo sistema, cada vez es diferente"],w:[0,1,2,3]},
+  {q:"¿Cuánto tiempo a la semana pasas en tareas administrativas?",
+   o:["Menos de 3 horas","Entre 3 y 6 horas","Entre 6 y 12 horas","Más de 12 horas — es agotador"],w:[0,1,2,3]},
+  {q:"Si no pudieras trabajar una semana, ¿tu equipo sabría qué hacer sin ti?",
+   o:["Sí, hay procesos documentados","Podrían manejar la mayoría","Estarían perdidos con la mitad","Todo se detendría sin mí"],w:[0,1,2,3]},
+  {q:"¿Sabes con certeza cuánto ganaste (utilidad neta) el mes pasado?",
+   o:["Sí, tengo registro detallado","Aproximadamente, pero no exacto","Tengo una idea muy vaga","No tengo idea real"],w:[0,1,2,3]},
+  {q:"¿Cuántos proyectos simultáneos puedes manejar sin que algo se caiga?",
+   o:["Tantos como vengan, tengo control","3–4 con algo de esfuerzo","2–3 y ya me cuesta","1–2, más de eso es caos"],w:[0,1,2,3]},
+  {q:"¿Tienes un proceso claro para dar seguimiento a clientes que no han pagado?",
+   o:["Sí, proceso definido paso a paso","Lo hago, pero sin sistema claro","Lo hago cuando me acuerdo","No lo hago de forma sistemática"],w:[0,1,2,3]},
+  {q:"¿Con qué frecuencia trabajas fines de semana para 'ponerte al día' con papeleo?",
+   o:["Casi nunca","1–2 veces al mes","La mayoría de fines de semana","Siempre — no hay otra forma"],w:[0,1,2,3]},
+  {q:"¿Cómo controlas los materiales y gastos de cada proyecto?",
+   o:["Registro detallado por proyecto","Hoja de cálculo básica compartida","Guardamos recibos, los reviso después","Los gastos se mezclan con todo"],w:[0,1,2,3]},
+  {q:"¿Has rechazado trabajo por no poder manejarlo operacionalmente?",
+   o:["Nunca — siempre puedo absorber trabajo","Hace más de 6 meses","En los últimos 3 meses","Recientemente — no puedo crecer más así"],w:[0,1,2,3]}
+];
+
+var cur=0, ans=new Array(10).fill(null), sc=new Array(10).fill(0);
+
+function renderQ(i){
+  document.getElementById('quiz-q').textContent=QS[i].q;
+  document.getElementById('qcurrent').textContent=i+1;
+  document.getElementById('qprog').style.width=((i+1)/10*100)+'%';
+  var opts=document.getElementById('quiz-opts');
+  opts.innerHTML='';
+  QS[i].o.forEach(function(o,j){
+    var b=document.createElement('button');
+    b.className='quiz-opt'+(ans[i]===j?' sel':'');
+    b.textContent=o;
+    b.onclick=function(){
+      ans[i]=j; sc[i]=QS[i].w[j];
+      opts.querySelectorAll('.quiz-opt').forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel');
+      document.getElementById('q-next').disabled=false;
+    };
+    opts.appendChild(b);
+  });
+  document.getElementById('q-next').disabled=ans[i]===null;
+  document.getElementById('q-back').style.visibility=i===0?'hidden':'visible';
+  document.getElementById('q-next').textContent=i===9?'Ver Resultado →':'Siguiente →';
+}
+
+function qNext(){
+  if(ans[cur]===null) return;
+  if(cur<9){cur++;renderQ(cur);}else{showResult();}
+}
+function qBack(){if(cur>0){cur--;renderQ(cur);}}
+
+function showResult(){
+  var total=sc.reduce(function(a,b){return a+b},0);
+  var pct=Math.round(total/30*100);
+  document.getElementById('quiz-body').style.display='none';
+  document.getElementById('quiz-footer').style.display='none';
+  var res=document.getElementById('quiz-result');
+  res.style.display='block';
+  setTimeout(function(){
+    var offset=326.7-(326.7*pct/100);
+    document.getElementById('res-ring').style.strokeDashoffset=offset;
+    var n=0,el=document.getElementById('res-num');
+    var iv=setInterval(function(){n=Math.min(n+2,pct);el.textContent=n+'%';if(n>=pct)clearInterval(iv);},18);
+  },100);
+  var lvl,desc,cta,col;
+  if(pct<=30){
+    lvl='✅ Operación Saludable';
+    desc='Tu negocio tiene una base sólida. Hay áreas de optimización, pero no estás en zona de riesgo. Un ajuste fino podría darte 20–30% más de capacidad.';
+    cta='Una conversación de 20 minutos podría revelarte oportunidades que aún no estás aprovechando.';
+    col='#1A6640';
+    document.getElementById('res-ring').setAttribute('stroke','#1A6640');
+  }else if(pct<=60){
+    lvl='⚠️ Riesgo Moderado';
+    desc='Tu negocio funciona, pero hay fricciones importantes que te están costando tiempo y dinero. Si no actúas, el crecimiento se vuelve cada vez más difícil.';
+    cta='Tienes síntomas de un negocio llegando a su límite. Hablemos antes de que explote.';
+    col='#C8831A';
+    document.getElementById('res-ring').setAttribute('stroke','#C8831A');
+  }else{
+    lvl='🔴 Zona Crítica';
+    desc='Tu operación está al límite. Estás sacrificando tiempo personal, perdiendo dinero sin saberlo y frenando tu propio crecimiento. Hay solución, pero hay que actuar ya.';
+    cta='Los resultados muestran que necesitas reorganización urgente. No tienes que seguir operando así.';
+    col='#BF4E1A';
+  }
+  document.getElementById('res-level').textContent=lvl;
+  document.getElementById('res-level').style.color=col;
+  document.getElementById('res-desc').textContent=desc;
+  document.getElementById('res-cta-text').textContent=cta;
+  var cats=[
+    {l:'Cobro y facturación',ix:[0,6]},
+    {l:'Presupuestación',ix:[1,8]},
+    {l:'Tiempo administrativo',ix:[2,7]},
+    {l:'Capacidad de escalar',ix:[3,5,9]},
+    {l:'Visibilidad financiera',ix:[4]}
+  ];
+  var bh=cats.map(function(c){
+    var s=0,m=0;
+    c.ix.forEach(function(i){s+=sc[i];m+=3;});
+    var p=Math.round(s/m*100);
+    return '<div class="rb-row"><div class="rb-lbl">'+c.l+'</div><div class="rb-track"><div class="rb-fill" style="width:0" data-w="'+p+'%"></div></div><div class="rb-val">'+p+'%</div></div>';
+  }).join('');
+  document.getElementById('res-bars').innerHTML=bh;
+  setTimeout(function(){document.querySelectorAll('.rb-fill').forEach(function(b){b.style.width=b.getAttribute('data-w');});},300);
+  var msg=encodeURIComponent('Hola, hice el diagnóstico de ClearOps. Mi puntaje fue '+pct+'% — '+lvl.replace(/[✅⚠️🔴]/g,'').trim()+'. Me gustaría hablar sobre cómo organizar mi negocio.');
+  document.getElementById('res-wa').href='https://wa.me/9157026814?text='+msg;
+}
+
+renderQ(0);
+
+// ─── BARS ANIMATION
+var barsAnimated=false;
+function animateBars(){
+  if(barsAnimated)return;barsAnimated=true;
+  document.querySelectorAll('.sc-fill').forEach(function(b){
+    setTimeout(function(){b.style.width=b.getAttribute('data-t')+'%';},200);
+  });
+}
+var hr=document.querySelector('.hero-r');
+if(hr&&'IntersectionObserver'in window){
+  new IntersectionObserver(function(e){if(e[0].isIntersecting)animateBars();},{threshold:.3}).observe(hr);
+}else{setTimeout(animateBars,700);}
+
+// ─── SCROLL REVEAL
+if('IntersectionObserver'in window){
+  var ro=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+}
+</script>
+</body>
+</html>
